@@ -5,8 +5,33 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
     <title>七号推理社 · 试玩</title>
     <meta name="robots" content="noindex, nofollow" />
+    <meta http-equiv="Cache-Control" content="no-cache" />
+    <script>
+      (function () {
+        var BUILD = "D3qM6ra-";
+        function check() {
+          fetch("./index.html?_=" + Date.now(), { cache: "no-store" })
+            .then(function (r) { return r.text(); })
+            .then(function (t) {
+              var m = t.match(/assets\/index-([\w-]+)\.js/);
+              if (!m || m[1] === BUILD || sessionStorage.getItem("detective.update") === m[1]) return;
+              sessionStorage.setItem("detective.update", m[1]);
+              location.replace(location.pathname + "?v=" + m[1]);
+            })
+            .catch(function () {});
+        }
+        check();
+        document.addEventListener("visibilitychange", function () { if (!document.hidden) check(); });
+        addEventListener("DOMContentLoaded", function () {
+          var d = document.createElement("div");
+          d.textContent = "试玩版 12-09 23:38";
+          d.style.cssText = "position:fixed;left:6px;bottom:4px;font:12px sans-serif;color:#8a8074;opacity:.7;pointer-events:none;z-index:9";
+          document.body.appendChild(d);
+        });
+      })();
+    </script>
     <style>html,body{touch-action:none;-webkit-user-select:none;user-select:none;background:#1d1a17;height:100%;margin:0;overflow:hidden}#game{width:100%;height:100%}</style>
-    <script type="module" crossorigin src="./assets/index-BR2PNT12.js"></script>
+    <script type="module" crossorigin src="./assets/index-D3qM6ra-.js"></script>
   </head>
   <body>
     <div id="game"></div>
